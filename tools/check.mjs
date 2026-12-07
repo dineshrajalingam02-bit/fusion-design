@@ -1,0 +1,285 @@
+import { readFile, access, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { JSDOM, VirtualConsole } from 'jsdom';
+import { projects } from '../content.mjs';
+
+const root = path.resolve(import.meta.dirname, '..');
+const files = (await readdir(root)).filter(f => f.endsWith('.html')).concat(projects.map(p => `projects/${p.slug}.html`));
+const script = await readFile(path.join(root, 'assets/site.js'), 'utf8');
+const documents = new Map();
+let checks = 0;
+const ok = (value, message) => { assert.ok(value, message); checks++; };
+const eq = (value, expected, message) => { assert.equal(value, expected, message); checks++; };
+const errors = [];
+function interactive(html, file, width = 1440, query = '') {
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', error => errors.push(error));
+  const dom = new JSDOM(html, { url: `http://localhost/fusion-design/${file}${query}`, runScripts: 'outside-only', virtualConsole: vc, pretendToBeVisual: true });
+  const { window } = dom;
+  const media = { matches: width <= 760, addEventListener(_name, fn) { this.changed = fn; } };
+  window.matchMedia = query => query.includes('reduced-motion') ? { matches: true, addEventListener() {} } : media;
+  window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  window.HTMLDialogElement.prototype.close = function () { this.open = false; this.dispatchEvent(new window.Event('close')); };
+  window.eval(script);
+  return { dom, window, d: window.document, media };
+}
+
+for (const file of files) {
+  const html = await readFile(path.join(root, file), 'utf8');
+  ok(!/[\u00c2\u00c3\ufffd]|\u00e2\u20ac/.test(html), `${file}: no malformed text encoding`);
+  const doc = new JSDOM(html).window.document;
+  documents.set(file, doc);
+  eq(doc.querySelectorAll('h1').length, 1, `${file}: one h1`);
+  ok(doc.title.includes('Fusions'), `${file}: branded title`);
+  ok(doc.querySelector('meta[name="description"]')?.content.length > 30, `${file}: description`);
+  ok(doc.querySelector('meta[name="viewport"]'), `${file}: viewport`);
+  eq(doc.documentElement.lang, 'en', `${file}: language`);
+  eq(doc.querySelectorAll('main').length, 1, `${file}: main landmark`);
+  const ids = [...doc.querySelectorAll('[id]')].map(el => el.id);
+  eq(ids.length, new Set(ids).size, `${file}: unique ids`);
+  for (const element of doc.querySelectorAll('img')) {
+    ok(element.getAttribute('alt') !== null, `${file}: image alt`);
+    ok(element.width > 0 && element.height > 0, `${file}: image reserves space`);
+  }
+  for (const element of doc.querySelectorAll('input,select,textarea')) {
+    ok(doc.querySelector(`label[for="${element.id}"]`), `${file}: labeled form control`);
+    for (const id of (element.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)) ok(doc.getElementById(id), `${file}: valid describedby`);
+  }
+  const active = doc.querySelector('#main-navigation [aria-current]');
+  if (!['404.html', 'preview-notes.html'].includes(file)) ok(active, `${file}: active navigation`);
+  if (file.startsWith('projects/')) eq(active.textContent, 'Projects', `${file}: detail active state`);
+  const { d, window, dom, media } = interactive(html, file, 390);
+  const toggle = d.querySelector('.menu-toggle');
+  const menu = d.querySelector('#main-navigation');
+  eq(menu.hidden, true, `${file}: mobile menu starts closed`);
+  toggle.click();
+  eq(menu.hidden, false, `${file}: mobile menu opens`);
+  eq(toggle.getAttribute('aria-expanded'), 'true', `${file}: expanded state`);
+  menu.querySelector('a').focus();
+  d.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  eq(menu.hidden, true, `${file}: Escape closes menu`);
+  eq(d.activeElement, toggle, `${file}: menu focus returns`);
+  toggle.click();
+  const last = [...menu.querySelectorAll('a')].at(-1);
+  last.focus();
+  d.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+  eq(d.activeElement, toggle, `${file}: focus cycles in open menu`);
+  media.matches = false; media.changed();
+  eq(menu.hidden, false, `${file}: desktop resize restores navigation`);
+  eq(d.body.classList.contains('menu-open'), false, `${file}: desktop scroll unlocked`);
+  dom.window.close();
+}
+
+eq(new Set([...documents.values()].map(doc => doc.title)).size, files.length, 'Unique page titles');
+eq(new Set([...documents.values()].map(doc => doc.querySelector('meta[name="description"]').content)).size, files.length, 'Unique descriptions');
+
+{
+  const { dom, d, window } = interactive(await readFile(path.join(root, 'index.html'), 'utf8'), 'index.html');
+  const hero = d.querySelector('[data-hero]');
+  const visible = () => [...hero.querySelectorAll('[data-hero-slide]')].filter(slide => !slide.hidden);
+  eq(visible().length, 1, 'Exactly one initial hero slide');
+  eq(hero.querySelector('.hero-controls').hidden, false, 'Hero controls progressively enabled');
+  eq(hero.querySelector('.hero-playback').textContent, 'Play', 'Reduced-motion preference starts slideshow paused');
+  hero.querySelector('.hero-next').click();
+  ok(visible()[0].textContent.includes('Create'), 'Next hero slide displayed');
+  eq(hero.querySelector('.hero-position').textContent, '02 / 03', 'Hero live position updated');
+  hero.querySelector('[data-hero-index="2"]').click();
+  ok(visible()[0].textContent.includes('Live'), 'Direct hero selection');
+  hero.querySelector('.hero-controls').dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+  ok(visible()[0].textContent.includes('Design'), 'Keyboard hero selection wraps');
+  eq(visible().length, 1, 'Only active hero slide exposed');
+  hero.querySelector('.hero-previous').click();
+  eq(hero.querySelector('[aria-pressed="true"]').dataset.heroIndex, '2', 'Previous hero selection wraps');
+  const folds = [...d.querySelectorAll('.studio-fold')];
+  eq(folds.filter(fold => fold.open).length, 1, 'One studio fold initially open');
+  folds[1].querySelector('summary').click();
+  eq(folds[0].open, false, 'Previous studio fold closes');
+  eq(folds[1].open, true, 'Selected studio fold opens');
+  folds[1].querySelector('summary').click();
+  eq(folds[1].open, true, 'Active studio fold remains available');
+  dom.window.close();
+}
+
+{
+  const { dom, d, window } = interactive(await readFile(path.join(root, 'about.html'), 'utf8'), 'about.html');
+  const tabs = [...d.querySelectorAll('[role="tab"]')];
+  const panels = [...d.querySelectorAll('[role="tabpanel"]')];
+  eq(panels.filter(panel => !panel.hidden).length, 1, 'One initial About panel');
+  tabs[1].click();
+  eq(tabs[1].getAttribute('aria-selected'), 'true', 'About tab click updates selected state');
+  eq(panels[1].hidden, false, 'About mission content exposed');
+  tabs[1].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+  eq(d.activeElement, tabs[2], 'About tabs keyboard navigation');
+  eq(panels[2].hidden, false, 'About vision content exposed');
+  tabs[2].dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true, cancelable: true }));
+  eq(d.activeElement, tabs[0], 'About tabs Home key');
+  eq(tabs.filter(tab => tab.tabIndex === 0).length, 1, 'About tabs use one tab stop');
+  dom.window.close();
+}
+
+{
+  const css = await readFile(path.join(root, 'assets/site.css'), 'utf8');
+  const dom = new JSDOM(`<style>${css}</style>`);
+  ok(dom.window.document.styleSheets[0].cssRules.length > 100, 'Stylesheet parses into complete rule set');
+  ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'Reduced motion styles present');
+  ok(css.includes('@media(max-width:480px)'), 'Small mobile breakpoint present');
+  dom.window.close();
+}
+
+for (const [file, doc] of documents) {
+  for (const el of doc.querySelectorAll('[href],[src],[srcset]')) {
+    const values = [el.getAttribute('href'), el.getAttribute('src'), ...(el.getAttribute('srcset') || '').split(',').map(v => v.trim().split(' ')[0])].filter(Boolean);
+    for (const value of values) {
+      if (/^(https?:|mailto:|tel:|data:)/.test(value)) continue;
+      const url = new URL(value, `http://local/${file}`);
+      const target = decodeURIComponent(url.pathname.slice(1));
+      const resolved = path.resolve(root, target);
+      ok(resolved.startsWith(root + path.sep), `${file}: link stays inside root`);
+      await access(resolved);
+      checks++;
+      if (url.hash && documents.has(target)) ok(documents.get(target).getElementById(url.hash.slice(1)), `${file}: valid anchor ${value}`);
+    }
+  }
+}
+
+{
+  const { dom, d } = interactive(await readFile(path.join(root, 'projects.html'), 'utf8'), 'projects.html');
+  eq(d.querySelector('.filter-bar').hidden, false, 'Filters progressively enabled');
+  for (const button of d.querySelectorAll('[data-filter]')) {
+    button.click();
+    const category = button.dataset.filter;
+    const visible = [...d.querySelectorAll('.project-card')].filter(card => !card.hidden);
+    eq(visible.length, category === 'All' ? 3 : category === 'Architecture' ? 1 : 2, `Correct ${category} count`);
+    ok(visible.every(card => category === 'All' || card.dataset.category === category), `Correct ${category} results`);
+    eq(d.querySelectorAll('[aria-pressed="true"]').length, 1, 'One active filter');
+    ok(d.querySelector('#filter-count').textContent.startsWith(String(visible.length)), 'Live count updated');
+  }
+  d.querySelector('[data-filter="All"]').click();
+  eq(d.querySelectorAll('.project-card[hidden]').length, 0, 'All filter restores projects');
+  dom.window.close();
+}
+
+for (const p of projects) {
+  const file = `projects/${p.slug}.html`;
+  const { dom, d, window } = interactive(await readFile(path.join(root, file), 'utf8'), file);
+  const links = [...d.querySelectorAll('[data-lightbox]')];
+  const dialog = d.querySelector('dialog');
+  links[0].click();
+  eq(dialog.open, true, `${p.slug}: gallery opens`);
+  eq(dialog.querySelector('img').src, links[0].href, `${p.slug}: first gallery image`);
+  dialog.querySelector('[data-next]').click();
+  eq(dialog.querySelector('img').src, links[1].href, `${p.slug}: next image`);
+  dialog.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowLeft' }));
+  eq(dialog.querySelector('img').src, links[0].href, `${p.slug}: keyboard previous`);
+  dialog.querySelector('[data-prev]').click();
+  eq(dialog.querySelector('img').src, links.at(-1).href, `${p.slug}: wraps gallery`);
+  dialog.querySelector('[data-close]').click();
+  eq(dialog.open, false, `${p.slug}: gallery closes`);
+  eq(d.activeElement, links[0], `${p.slug}: gallery focus returned`);
+  dom.window.close();
+}
+
+{
+  const { dom, d, window } = interactive(await readFile(path.join(root, 'contact.html'), 'utf8'), 'contact.html', 390, '?service=interiors');
+  const form = d.querySelector('form');
+  const submit = () => form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }));
+  eq(form.elements.service.value, 'interiors', 'Service inquiry preselection');
+  submit();
+  eq(d.querySelectorAll('[aria-invalid="true"]').length, 3, 'Required fields validated');
+  eq(d.activeElement, form.elements.name, 'First invalid field focused');
+  form.elements.name.value = '   '; form.elements.email.value = 'invalid'; form.elements.message.value = 'too short';
+  submit();
+  eq(d.querySelectorAll('[aria-invalid="true"]').length, 3, 'Whitespace, email, minimum length validated');
+  form.elements.name.value = '<img src=x onerror=alert(1)>';
+  form.elements.email.value = 'preview@example.com';
+  form.elements.message.value = 'A light-filled family home with warm materials.';
+  submit();
+  eq(d.querySelector('#inquiry-review').hidden, false, 'Valid inquiry opens review');
+  eq(form.hidden, true, 'Form hidden while reviewing');
+  ok(d.querySelector('#review-details').textContent.includes('<img src=x onerror=alert(1)>'), 'User input shown as literal text');
+  eq(d.querySelectorAll('#review-details img').length, 0, 'User input is not executed as HTML');
+  ok(d.querySelector('#inquiry-review').textContent.includes('Nothing has been sent'), 'Accurate preview feedback');
+  let downloaded = false;
+  window.URL.createObjectURL = blob => { eq(blob.type, 'text/plain;charset=utf-8', 'Download is a text brief'); return 'blob:test'; };
+  window.URL.revokeObjectURL = () => {};
+  window.HTMLAnchorElement.prototype.click = function () { downloaded = this.download === 'fusions-project-inquiry.txt'; };
+  d.querySelector('#download-inquiry').click();
+  ok(downloaded, 'Brief download action creates named file');
+  d.querySelector('#edit-inquiry').click();
+  eq(form.hidden, false, 'Edit restores form');
+  eq(form.elements.message.value, 'A light-filled family home with warm materials.', 'Edit preserves draft');
+  dom.window.close();
+}
+
+{
+  const dom = new JSDOM(await readFile(path.join(root, 'index.html'), 'utf8'), { url: 'http://localhost/fusion-design/', runScripts: 'outside-only', pretendToBeVisual: true });
+  const { window } = dom;
+  window.matchMedia = () => ({ matches: false, addEventListener() {} });
+  const timers = new Map();
+  let sequence = 0;
+  window.setTimeout = (callback, delay) => { const id = ++sequence; timers.set(id, { callback, delay }); return id; };
+  window.clearTimeout = id => timers.delete(id);
+  window.eval(script);
+  const hero = window.document.querySelector('[data-hero]');
+  const position = () => hero.querySelector('.hero-position').textContent;
+  const tick = () => {
+    eq(timers.size, 1, 'Only one slideshow timer is active');
+    const [id, timer] = [...timers][0];
+    eq(timer.delay, 6000, 'Slideshow interval allows six seconds between changes');
+    timers.delete(id); timer.callback();
+  };
+  tick(); eq(position(), '02 / 03', 'Autoplay advances to second slide');
+  const outgoing = hero.querySelector('.hero-fade-out');
+  ok(outgoing, 'Outgoing slide remains visible for crossfade');
+  eq(outgoing.getAttribute('aria-hidden'), 'true', 'Outgoing visual copy is hidden from assistive technology');
+  outgoing.dispatchEvent(new window.Event('animationend'));
+  eq(hero.querySelector('.hero-fade-out'), null, 'Outgoing visual copy removed after fade completes');
+  tick(); eq(position(), '03 / 03', 'Autoplay advances to third slide');
+  tick(); eq(position(), '01 / 03', 'Autoplay loops to first slide');
+  hero.dispatchEvent(new window.MouseEvent('mouseenter'));
+  eq(timers.size, 1, 'Hover does not interrupt autoplay');
+  tick(); eq(position(), '02 / 03', 'Autoplay continues while pointer rests on banner');
+  hero.dispatchEvent(new window.MouseEvent('mouseleave'));
+  eq(timers.size, 1, 'Leaving banner resumes automatic changes');
+  hero.querySelector('.hero-playback').click();
+  eq(timers.size, 0, 'Pause button stops autoplay');
+  hero.querySelector('.hero-playback').click();
+  eq(timers.size, 1, 'Play button resumes autoplay');
+  hero.querySelector('.hero-next').focus();
+  eq(timers.size, 0, 'Keyboard focus pauses automatic changes');
+  hero.querySelector('.hero-next').blur();
+  eq(timers.size, 1, 'Autoplay resumes after focus leaves banner');
+  hero.dispatchEvent(new window.Event('pointerdown', { bubbles: true }));
+  hero.querySelector('.hero-next').focus();
+  hero.querySelector('.hero-next').click();
+  eq(timers.size, 1, 'Pointer click and resulting focus do not stop autoplay');
+  tick();
+  eq(position(), '01 / 03', 'Automatic rotation continues after manual pointer selection');
+  window.document.querySelector('.brand').focus();
+  Object.defineProperty(window.document, 'hidden', { configurable: true, value: true });
+  window.document.dispatchEvent(new window.Event('visibilitychange'));
+  eq(timers.size, 0, 'Hidden tab pauses autoplay');
+  dom.window.close();
+}
+
+ok(errors.length === 0, `No JavaScript runtime errors: ${errors.map(e => e.message).join(', ')}`);
+console.log(`PASS: ${checks} structure, link, accessibility, and DOM interaction checks across ${files.length} pages.`);
+console.log('DOM checks do not verify rendered layout, image crops, native dialog Escape behavior, or actual downloaded file contents. Browser visual QA is still required.');
+
+if (process.argv.includes('--http')) {
+  const base = 'http://localhost/fusion-design/';
+  const resources = [...new Set([...files, 'assets/site.css?v=2', 'assets/site.js?v=2', ...Object.keys((await import('../content.mjs')).images).flatMap(key => [`assets/${key}.jpg`, `assets/${key}-small.jpg`]), 'assets/montserrat-variable.ttf'])];
+  for (const resource of resources) {
+    const response = await fetch(base + resource);
+    eq(response.status, 200, `${resource}: HTTP 200`);
+    ok((await response.arrayBuffer()).byteLength > 0, `${resource}: nonempty HTTP body`);
+  }
+  const missing = await fetch(base + 'missing-page');
+  eq(missing.status, 404, 'Unknown URL returns HTTP 404');
+  ok((await missing.text()).includes('A different'), 'Custom 404 page served');
+  for (const resource of ['content.mjs', 'tools/build.mjs', 'package.json', 'node_modules/jsdom/package.json']) {
+    eq((await fetch(base + resource)).status, 403, `${resource}: source is not served`);
+  }
+  console.log(`PASS: ${resources.length} local page/asset HTTP responses, custom 404, and development-source restrictions.`);
+}

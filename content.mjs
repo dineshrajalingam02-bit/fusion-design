@@ -1,0 +1,34 @@
+// Edit this file and run `npm run build`. No packages need to be installed.
+export const site = {
+  name: 'Fusions Designz and Constructions',
+  // Transparent web version prepared from the supplied gold logo.
+  logo: 'assets/fusions-logo.png',
+  phone: null,
+  email: null,
+  address: null,
+  whatsapp: null,
+  mapUrl: null,
+  servicesConfirmed: false,
+};
+
+export const services = [
+  { id: 'architecture', title: 'Architecture', line: 'Thoughtful from the very first line.', description: 'Exploring the relationship between a site, its surroundings, and the people who will call it their own.', items: ['Concept & spatial planning', 'Form, light & material studies', 'Design development'], image: 'residence', alt: 'Illustrative contemporary home opening onto a tree-lined garden' },
+  { id: 'interiors', title: 'Interior design', line: 'Spaces that feel quietly personal.', description: 'Considering proportion, texture, and the rhythms of daily life to create interiors with warmth and purpose.', items: ['Space planning', 'Materials & finishes', 'Furniture & lighting direction'], image: 'retreat', alt: 'Illustrative warm living room with layered natural textures' },
+  { id: 'construction', title: 'Construction', line: 'A considered path from drawing to detail.', description: 'A proposed approach to bringing design intent into the built environment, with attention to coordination, materials, and craft.', items: ['Project planning', 'Design coordination', 'Execution & finish review'], image: 'kitchen', alt: 'Illustrative timber-clad residence with a broad paved courtyard and tall windows' },
+];
+
+// All entries are fictional editorial concepts illustrated with stock photography.
+// They do not claim authorship of the photographed spaces. Replace with approved work.
+export const projects = [
+  { slug: 'garden-house', title: 'The Garden House', category: 'Architecture', image: 'residence', alt: 'Stock photograph of a contemporary timber and glass house around a mature tree', summary: 'An exploration of living close to nature. Open thresholds, sheltered edges, and a garden at the heart of the home.', story: 'This residential concept asks how a home can feel both open and protected. The design direction pairs a restrained material palette with generous connections to the landscape.', note: 'Timber, glass, and the changing light of a garden form the starting points for this study.', gallery: ['residence', 'living', 'detail'] },
+  { slug: 'quiet-residence', title: 'A Quiet Residence', category: 'Interiors', image: 'retreat', alt: 'Stock photograph of a light-filled living room with neutral seating and natural materials', summary: 'A study in softer living, where tactile materials and a calm palette make room for everyday rituals.', story: 'This interior direction explores the balance between shared spaces and moments of retreat. Warm surfaces, considered furniture, and subtle shifts in texture create a sense of ease.', note: 'The study focuses on the interplay of soft upholstery, natural light, and simple forms.', gallery: ['retreat', 'detail', 'living'] },
+  { slug: 'light-and-line', title: 'Light & Line', category: 'Interiors', image: 'living', alt: 'Stock photograph of a dining space with a sculptural stair and floor-to-ceiling glazing', summary: 'An open-plan interior study shaped by daylight, clear sightlines, and the meeting of timber and stone.', story: 'Light becomes a material in this concept for connected living. A simple palette allows the proportions of each space and the movement between them to take centre stage.', note: 'Clean junctions and strong horizontal lines bring coherence to the interior direction.', gallery: ['living', 'detail', 'retreat'] },
+];
+
+export const images = {
+  living: { width: 1920, height: 1280, alt: 'Illustrative dining space with a stone wall, open stair, and sunlit timber floor', source: 'photo-1600607687920-4e2a09cf159d' },
+  retreat: { width: 1400, height: 1050, alt: 'Illustrative sunlit living room with white armchairs, a leather sofa, and indoor plants', source: 'photo-1600210492486-724fe5c67fb0' },
+  residence: { width: 1400, height: 933, alt: 'Illustrative timber and glass residence opening onto a garden', source: 'photo-1600585154340-be6161a56a0c' },
+  kitchen: { width: 1400, height: 933, alt: 'Illustrative timber-clad residence with a paved courtyard and tall windows', source: 'photo-1600566753190-17f0baa2a6c3' },
+  detail: { width: 1400, height: 952, alt: 'Illustrative open-plan living room with pale seating, a timber wall, and a kitchen beyond', source: 'photo-1600607687939-ce8a6c25118c' },
+};

@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.vercel/
+dist/
+review/
+reference/
+reference-2/
+reference*.zip

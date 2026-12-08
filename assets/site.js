@@ -163,7 +163,7 @@
       photo.src = links[current].href;
       photo.alt = links[current].dataset.caption;
       dialog.querySelector('.lightbox-caption').textContent = links[current].dataset.caption;
-      dialog.querySelector('.lightbox-counter').textContent = `Illustrative gallery · ${current + 1} of ${links.length}`;
+      dialog.querySelector('.lightbox-counter').textContent = `Gallery · ${current + 1} of ${links.length}`;
     };
     const close = () => dialog.close();
     links.forEach((link, i) => link.addEventListener('click', event => {

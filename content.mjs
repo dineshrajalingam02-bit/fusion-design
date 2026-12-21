@@ -24,6 +24,9 @@ export const processSteps = [
   { title: 'Coordinate', description: 'Agree the scope and next steps before moving towards execution.' },
 ];
 
+// Shared sectors displayed under every service on the Services page.
+export const serviceCategories = ['Residential', 'Commercial', 'Hospitality & F&B', 'Healthcare'];
+
 export const services = [
   { id: 'architecture', title: 'Architecture', line: 'Thoughtful from the very first line.', description: 'Exploring the relationship between a site, its surroundings, and the people who will call it their own.', items: ['Concept & spatial planning', 'Form, light & material studies', 'Design development'], image: 'residence', alt: 'Contemporary home opening onto a tree-lined garden' },
   { id: 'interiors', title: 'Interiors', line: 'Personal in character. Practical by design.', description: 'A room should do more than look beautiful. Thoughtful layouts, layered materials, furniture, and lighting bring your style into spaces that support everyday life.', items: ['Space planning & room flow', 'Materials, finishes & textures', 'Furniture & lighting direction'], image: 'retreat', alt: 'Warm living room with layered natural textures' },

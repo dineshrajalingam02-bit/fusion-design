@@ -11,9 +11,22 @@ export const site = {
   servicesConfirmed: false,
 };
 
+// Original Fusions copy. Reference themes: personal spaces and connected delivery.
+export const studio = [
+  { title: 'Who we are', heading: 'Your space. Thoughtfully connected.', first: 'Fusions brings architecture, interiors, HVAC, and construction into one conversation, starting with the way you want your space to work and feel.', second: 'From the flow of a room to its finishing details, the aim is a place that feels distinctly yours.', image: 'detail' },
+  { title: 'Our mission', heading: 'Purpose in the plan. Care in the detail.', first: 'Turn your priorities into a clear design direction, balancing everyday comfort, practical layouts, and a considered choice of materials.', second: 'Keep design and execution connected through careful planning and an agreed project scope.', image: 'living' },
+  { title: 'Our vision', heading: 'A lasting place in everyday life.', first: 'Create spaces people enjoy using, where character and functionality belong together.', second: 'A fresh first impression. A better everyday experience.', image: 'retreat' },
+];
+
+export const processSteps = [
+  { title: 'Discover', description: 'Tell us about your space, your priorities, and what needs to change.' },
+  { title: 'Shape', description: 'Explore layouts, materials, and details around a shared design direction.' },
+  { title: 'Coordinate', description: 'Agree the scope and next steps before moving towards execution.' },
+];
+
 export const services = [
   { id: 'architecture', title: 'Architecture', line: 'Thoughtful from the very first line.', description: 'Exploring the relationship between a site, its surroundings, and the people who will call it their own.', items: ['Concept & spatial planning', 'Form, light & material studies', 'Design development'], image: 'residence', alt: 'Contemporary home opening onto a tree-lined garden' },
-  { id: 'interiors', title: 'Interiors', line: 'Spaces that feel quietly personal.', description: 'Considering proportion, texture, and the rhythms of daily life to create interiors with warmth and purpose.', items: ['Space planning', 'Materials & finishes', 'Furniture & lighting direction'], image: 'retreat', alt: 'Warm living room with layered natural textures' },
+  { id: 'interiors', title: 'Interiors', line: 'Personal in character. Practical by design.', description: 'A room should do more than look beautiful. Thoughtful layouts, layered materials, furniture, and lighting bring your style into spaces that support everyday life.', items: ['Space planning & room flow', 'Materials, finishes & textures', 'Furniture & lighting direction'], image: 'retreat', alt: 'Warm living room with layered natural textures' },
   { id: 'hvac', title: 'HVAC', confirmed: true, line: 'Comfort, considered in every space.', description: 'Heating, ventilation, and air conditioning considered alongside the layout and everyday comfort of your space. Discuss your requirements with us to agree the right scope.', items: ['Heating', 'Ventilation', 'Air conditioning'], image: 'detail', alt: 'Open-plan living room with pale seating and a kitchen beyond' },
   { id: 'construction', title: 'Construction', line: 'A considered path from drawing to detail.', description: 'A proposed approach to bringing design intent into the built environment, with attention to coordination, materials, and craft.', items: ['Project planning', 'Design coordination', 'Execution & finish review'], image: 'kitchen', alt: 'Timber-clad residence with a broad paved courtyard and tall windows' },
 ];

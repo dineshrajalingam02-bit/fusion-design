@@ -176,8 +176,12 @@ for (const [file, doc] of documents) {
     button.click();
     const category = button.dataset.filter;
     const visible = [...d.querySelectorAll('.project-card')].filter(card => !card.hidden);
-    eq(visible.length, projects.filter(p => category === 'All' || p.category === category).length, `Correct ${category} count`);
-    ok(visible.every(card => category === 'All' || card.dataset.category === category), `Correct ${category} results`);
+    eq(visible.length, projects.filter(p => category === 'Upcoming' ? p.status === 'Upcoming' : category === 'All' || p.category === category).length, `Correct ${category} count`);
+    ok(visible.every(card => category === 'Upcoming' ? card.dataset.status === 'Upcoming' : category === 'All' || card.dataset.category === category), `Correct ${category} results`);
+    if (category === 'Upcoming') {
+      eq(d.querySelector('[aria-labelledby="collection-title"]').hidden, true, 'Upcoming filter hides the regular collection');
+      eq(d.querySelector('#upcoming-projects').hidden, false, 'Upcoming section stays visible');
+    }
     eq(d.querySelectorAll('[aria-pressed="true"]').length, 1, 'One active filter');
     ok(d.querySelector('#filter-count').textContent.startsWith(String(visible.length)), 'Live count updated');
   }

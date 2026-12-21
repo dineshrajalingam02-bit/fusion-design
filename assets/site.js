@@ -136,7 +136,13 @@
       const category = button.dataset.filter;
       filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       let count = 0;
-      cards.forEach(card => { card.hidden = category !== 'All' && category !== card.dataset.category; if (!card.hidden) count++; });
+      cards.forEach(card => {
+        card.hidden = category === 'Upcoming' ? card.dataset.status !== 'Upcoming' : category !== 'All' && category !== card.dataset.category;
+        if (!card.hidden) count++;
+      });
+      document.querySelectorAll('[data-project-group]').forEach(group => {
+        group.hidden = ![...group.querySelectorAll('.project-card')].some(card => !card.hidden);
+      });
       document.querySelector('.portfolio-grid').classList.toggle('is-filtered', category !== 'All');
       document.querySelector('#filter-count').textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
     }));

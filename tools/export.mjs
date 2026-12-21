@@ -11,7 +11,7 @@ for (const page of pages) await copyFile(path.join(root, page), path.join(output
 for (const directory of ['assets', 'projects']) {
   await cp(path.join(root, directory), path.join(output, directory), { recursive: true });
 }
-for (const blocked of ['reference', 'reference-2', 'review', 'tools', 'node_modules', 'content.mjs', 'package.json', '.htaccess']) {
+for (const blocked of ['reference', 'reference-2', 'review', 'tools', 'node_modules', 'content.mjs', 'client-portfolio.mjs', 'package.json', '.htaccess']) {
   let exists = false;
   try { await access(path.join(output, blocked)); exists = true; } catch {}
   assert.equal(exists, false, `Deployment must exclude ${blocked}`);

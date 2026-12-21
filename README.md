@@ -8,16 +8,20 @@ Local preview: **http://localhost/fusion-design/**
 
 - `index.html`: Home
 - `about.html`: About and approach
-- `services.html`: Proposed architecture, interiors, and construction scopes
-- `projects.html`: Filterable illustrative concept portfolio
-- `projects/garden-house.html`, `projects/quiet-residence.html`, `projects/light-and-line.html`: Reusable concept detail pages with galleries
-- `contact.html`: Preview-only inquiry review and download
+- `team.html`: Nine client-supplied team members and roles
+- `mission.html`: Sustainability mission and guiding principles
+- `services.html`: Architecture, construction, interiors, and HVAC, with four sectors under each
+- `projects.html`: Filterable client-supplied project collection
+- `projects/*.html`: 20 project galleries and three clearly labelled archived stock concepts
+- `contact.html`: Client contact links, three office addresses, and local inquiry review/download
 - `preview-notes.html`: Preview disclosures and image credits
 - `404.html`: Custom error page
 
 ## Editing
 
-Edit `content.mjs` for company details, logo path, services, projects, image descriptions, and image sources. Edit shared templates in `tools/build.mjs`. Run `npm run build` to regenerate the HTML. Node.js is required only for regeneration. No dependency installation is needed to build or serve the website.
+Edit `content.mjs` for company details, team, offices, services, and studio copy. `client-portfolio.mjs` contains the supplied project collection, image dimensions, and source links; its assets are in `assets/client/`. Edit shared templates in `tools/build.mjs`. Run `npm run build` to regenerate the HTML. Node.js is required only for regeneration. No dependency installation is needed to build or serve the website.
+
+The client-supplied `FUSION WEBSITE RDMP.docx` provides the current company copy, three homepage slide messages, service order, nine team members, mission, and contact details. Wording has been refined for the website. The user clarified the conflicting office label as **Bengaluru Office**. The supplied `FOR WEBSITE-20261221T123442Z-1-001.zip` contains 102 images (99 unique files after hash deduplication), now used across 20 project collections and the third homepage slide. The full interior and upcoming-project galleries are included, along with the additional architecture studies. Archive paths and original hashes are recorded in `client-portfolio.mjs`. Photographs and visualisations are presented without invented completion dates. The first two homepage photographs, six-second autoplay, 1.6-second fade, studio folds, and About tabs remain in use. The supplied `3rd Slide.jpg` replaces the third homepage photograph. Original service descriptions retain two lines, four sectors under every service, and Construction content left/image right on desktop.
 
 Shared design tokens are at the top of `assets/site.css`. The updated design follows the supplied dark reference: charcoal backgrounds, gold accents, geometric uppercase headlines, a vertical hero title, offset photographs, and overlapping panels. About, Services, Projects, and Contact share this same dark hero composition, replacing their earlier pale banners. Project details use offset photographs and overlapping title panels; services and the inquiry form use matching dark panels and gold rules. Mobile layouts stack the title panel and photograph. Montserrat is self-hosted under the SIL Open Font License, included with the assets. The gold accent follows the supplied logo.
 
@@ -39,7 +43,7 @@ To activate delivery:
 4. Approve the privacy notice and any consent requirements.
 5. Replace preview feedback with real pending, delivered, and failed states; test delivery and failure handling.
 
-Optional verified phone, email, address, WhatsApp URL, and map URL can be populated in `content.mjs`. Missing fields are omitted. Adding contact details does not activate form delivery.
+Client-supplied phone, email, WhatsApp, and office details are populated in `content.mjs`. Address links open Google Maps searches. These direct contact links work independently of the draft form. Adding contact details does not activate form delivery.
 
 ## Photography and reference
 
@@ -47,7 +51,7 @@ The initial brief linked the light reference. The later user-supplied `reference
 
 Run `node tools/audit-reference.mjs` to inventory all 85 captured assets, the two HTML pages, source mappings, checksums, section structures, and missing local references. Results are saved in `review/reference-audit.json`. A snapshot of the previous light version is retained in `review/before-redesign/`. The website is not claimed to be a pixel-identical copy: photography and unverified business content differ, and rendered visual comparison remains blocked by the browser tool.
 
-Images were downloaded from Unsplash. Source image identifiers and descriptions are in `content.mjs`, and source links appear on `preview-notes.html`. The Unsplash License permits free commercial use: https://unsplash.com/license. These images are third-party spaces, and the concept titles are fictional editorial studies. Neither the titles nor the galleries claim Fusions authorship of the photographed architecture. Galleries may combine different properties.
+Supporting stock images were downloaded from Unsplash. Their identifiers and descriptions are in `content.mjs`, with source links on `preview-notes.html`. They remain illustrative imagery in homepage and editorial sections. Archived concepts are explicitly labelled as stock studies. Client-supplied project images are separate, grouped by their source folders, and recorded in `client-portfolio.mjs`. Upcoming Goa Villas and Resto Bar entries retain their supplied status. Large client images are limited to 1920px on their longest edge, with responsive thumbnails and correct intrinsic dimensions.
 
 ## Verification
 
@@ -68,9 +72,9 @@ Before publication, visually review Home, About, Projects, each Project Detail, 
 ## Client information still needed
 
 - Original vector logo, if available, for replacing the prepared raster version.
-- Confirmed services, scope, company introduction, team profiles, and credentials.
-- Approved project photography, image rights, titles, summaries, and any verified location/scope/status fields.
-- Verified contact information, service area, and inquiry recipient.
+- The mission image mentioned in the DOCX is not embedded in the document. The Mission page temporarily retains existing illustrative imagery.
+- Optional team portraits and any further project descriptions, completion dates, or credits.
+- Inquiry delivery provider/backend and privacy notice; the form currently downloads a local draft.
 - Domain, hosting details, privacy notice, and final content/design approval.
 
 ## Hosting

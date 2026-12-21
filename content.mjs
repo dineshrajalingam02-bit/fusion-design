@@ -1,21 +1,48 @@
 // Edit this file and run `npm run build`. No packages need to be installed.
+import { clientProjects, clientImages, clientThirdSlide } from './client-portfolio.mjs';
+export { clientThirdSlide };
 export const site = {
   name: 'Fusions Designz and Constructions',
   // Transparent web version prepared from the supplied gold logo.
   logo: 'assets/fusions-logo.png',
-  phone: null,
-  email: null,
-  address: null,
-  whatsapp: null,
+  phone: '+91 98403 35335',
+  email: 'fusionsdesignz@gmail.com',
+  address: '#75, Abdulkalam Road, Nagalkeni, Chromepet, Chennai - 600044',
+  whatsapp: 'https://wa.me/919840335335',
   mapUrl: null,
-  servicesConfirmed: false,
+  servicesConfirmed: true,
 };
 
 // Original Fusions copy. Reference themes: personal spaces and connected delivery.
 export const studio = [
-  { title: 'Who we are', heading: 'Your space. Thoughtfully connected.', first: 'Fusions brings architecture, interiors, HVAC, and construction into one conversation, starting with the way you want your space to work and feel.', second: 'From the flow of a room to its finishing details, the aim is a place that feels distinctly yours.', image: 'detail' },
-  { title: 'Our mission', heading: 'Purpose in the plan. Care in the detail.', first: 'Turn your priorities into a clear design direction, balancing everyday comfort, practical layouts, and a considered choice of materials.', second: 'Keep design and execution connected through careful planning and an agreed project scope.', image: 'living' },
-  { title: 'Our vision', heading: 'A lasting place in everyday life.', first: 'Create spaces people enjoy using, where character and functionality belong together.', second: 'A fresh first impression. A better everyday experience.', image: 'retreat' },
+  { title: 'Who we are', heading: 'Architecture and engineering. Equal partners.', first: 'Fusions brings architects, interior designers, structural engineers, and planning engineers together under one roof. Design and engineering work as equal partners, connecting every space to its wider environment.', second: 'Our specialist technocrats bring more than two decades of individual experience in their respective fields, delivering integrated turnkey solutions with care, clarity, and technical expertise.', image: 'detail' },
+  { title: 'Our mission', heading: 'A greener future. A better everyday life.', first: 'Enable a greener, more sustainable future through thoughtful spaces and practical solutions to environmental challenges.', second: 'Create healthier communities, both in the air and on the ground, with vision, integrity, and technical expertise guiding every decision.', image: 'living' },
+  { title: 'Our vision', heading: 'Grow through knowledge. Lead with purpose.', first: 'Build industrial capabilities, support commercial growth, and develop a global enterprise by empowering our people with knowledge and leadership.', second: 'Connect the growth of our company with the development of our people and the lasting value we create for our customers.', image: 'retreat' },
+];
+
+export const team = [
+  { name: 'Mukilan K', role: 'Managing Director' },
+  { name: 'Thomas Verghees', role: 'Technical Director' },
+  { name: 'Meghanathan', role: 'Project Manager' },
+  { name: 'Ar. Kirthika Krishnamurthy', role: 'Sr. Architect' },
+  { name: 'Ar. Anitha Dharanirajan', role: 'Sr. Architect' },
+  { name: 'Ar. Kabila Manoharan', role: 'Designer' },
+  { name: 'Er. Darshan Sabari Raj', role: 'Project Engineer', discipline: 'Civil & Structural' },
+  { name: 'Er. Raghu Balakrishnan', role: 'Project Engineer', discipline: 'Civil & Interiors' },
+  { name: 'Er. Viswa Chinnaswamy', role: 'Sr. Site Engineer' },
+];
+
+export const offices = [
+  { title: 'Corporate Office', city: 'Chennai', address: site.address },
+  { title: 'Branch Office', city: 'Hosur', address: '#35, A12, 2nd Floor, Kiran’s Arcade, Shanthi Nagar, Hosur - 635109' },
+  // Office label clarified by the user against the supplied address.
+  { title: 'Bengaluru Office', city: 'Bengaluru', address: '#42/5, 1st Floor, 2nd Cross, New Timber Yard Layout, Bangalore - 560026' },
+];
+
+export const companyPrinciples = [
+  { title: 'One integrated team.', description: 'Architecture, engineering, interiors, and project coordination under one roof. A single point of contact keeps designs connected, reduces rework, and supports timely delivery.' },
+  { title: 'Value through design.', description: 'Evaluate ideas for energy, material, and construction savings. Consider life-cycle costs from the start, so value extends beyond the initial build.' },
+  { title: 'Care through delivery.', description: 'Bring planning, supply, installation, commissioning, and quality control into one coordinated process, informed by international methods and technology.' },
 ];
 
 export const processSteps = [
@@ -34,15 +61,20 @@ export const services = [
   { id: 'construction', title: 'Construction', line: 'A considered path from drawing to detail.', description: 'Your vision, carefully built.\nFrom planning to final details.', items: ['Project planning', 'Design coordination', 'Execution & finish review'], image: 'kitchen', alt: 'Timber-clad residence with a broad paved courtyard and tall windows' },
 ];
 
-// All entries are fictional editorial concepts illustrated with stock photography.
-// They do not claim authorship of the photographed spaces. Replace with approved work.
-export const projects = [
+// Archived editorial studies keep their original URLs available as clearly labelled concepts.
+export const conceptArchive = [
   { slug: 'garden-house', title: 'The Garden House', category: 'Architecture', image: 'residence', alt: 'A contemporary timber and glass house around a mature tree', summary: 'An exploration of living close to nature. Open thresholds, sheltered edges, and a garden at the heart of the home.', story: 'This residential concept asks how a home can feel both open and protected. The design direction pairs a restrained material palette with generous connections to the landscape.', note: 'Timber, glass, and the changing light of a garden form the starting points for this study.', gallery: ['residence', 'living', 'detail'] },
   { slug: 'quiet-residence', title: 'A Quiet Residence', category: 'Interiors', image: 'retreat', alt: 'A light-filled living room with neutral seating and natural materials', summary: 'A study in softer living, where tactile materials and a calm palette make room for everyday rituals.', story: 'This interior direction explores the balance between shared spaces and moments of retreat. Warm surfaces, considered furniture, and subtle shifts in texture create a sense of ease.', note: 'The study focuses on the interplay of soft upholstery, natural light, and simple forms.', gallery: ['retreat', 'detail', 'living'] },
   { slug: 'light-and-line', title: 'Light & Line', category: 'Interiors', image: 'living', alt: 'A dining space with a sculptural stair and floor-to-ceiling glazing', summary: 'An open-plan interior study shaped by daylight, clear sightlines, and the meeting of timber and stone.', story: 'Light becomes a material in this concept for connected living. A simple palette allows the proportions of each space and the movement between them to take centre stage.', note: 'Clean junctions and strong horizontal lines bring coherence to the interior direction.', gallery: ['living', 'detail', 'retreat'] },
 ];
 
+export const projects = clientProjects;
+
+// Match the service order supplied in the client roadmap.
+services.sort((a, b) => ['architecture', 'construction', 'interiors', 'hvac'].indexOf(a.id) - ['architecture', 'construction', 'interiors', 'hvac'].indexOf(b.id));
+
 export const images = {
+  ...clientImages,
   living: { width: 1920, height: 1280, alt: 'Dining space with a stone wall, open stair, and sunlit timber floor', source: 'photo-1600607687920-4e2a09cf159d' },
   retreat: { width: 1400, height: 1050, alt: 'Sunlit living room with white armchairs, a leather sofa, and indoor plants', source: 'photo-1600210492486-724fe5c67fb0' },
   residence: { width: 1400, height: 933, alt: 'Timber and glass residence opening onto a garden', source: 'photo-1600585154340-be6161a56a0c' },

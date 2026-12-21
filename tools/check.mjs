@@ -2,10 +2,10 @@ import { readFile, access, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { projects } from '../content.mjs';
+import { projects, conceptArchive, team, offices, services, images, clientThirdSlide } from '../content.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
-const files = (await readdir(root)).filter(f => f.endsWith('.html')).concat(projects.map(p => `projects/${p.slug}.html`));
+const files = (await readdir(root)).filter(f => f.endsWith('.html')).concat([...projects, ...conceptArchive].map(p => `projects/${p.slug}.html`));
 const script = await readFile(path.join(root, 'assets/site.js'), 'utf8');
 const documents = new Map();
 let checks = 0;
@@ -73,6 +73,32 @@ for (const file of files) {
 
 eq(new Set([...documents.values()].map(doc => doc.title)).size, files.length, 'Unique page titles');
 eq(new Set([...documents.values()].map(doc => doc.querySelector('meta[name="description"]').content)).size, files.length, 'Unique descriptions');
+
+{
+  const teamDoc = documents.get('team.html');
+  eq(teamDoc.querySelectorAll('.team-member').length, team.length, 'Every supplied team member is present');
+  for (const member of team) ok(teamDoc.querySelector('.team-grid').textContent.includes(member.name), `Team includes ${member.name}`);
+  const contact = documents.get('contact.html');
+  eq(contact.querySelectorAll('.office-grid article').length, offices.length, 'Every office is present');
+  ok(contact.querySelector('.office-grid').textContent.includes('Bengaluru Office'), 'Clarified office label is used');
+  ok(contact.querySelector('a[href="mailto:fusionsdesignz@gmail.com"]'), 'Client email link is available');
+  ok(contact.querySelector('a[href="https://wa.me/919840335335"]'), 'Client WhatsApp link is available');
+  const serviceDoc = documents.get('services.html');
+  eq([...serviceDoc.querySelectorAll('.service-detail')].map(el => el.id).join(','), 'architecture,construction,interiors,hvac', 'Client service order is preserved');
+  for (const service of services) {
+    eq(serviceDoc.querySelectorAll(`#${service.id} .service-description br`).length, 1, `${service.id}: two-line description retained`);
+    eq(serviceDoc.querySelectorAll(`#${service.id} .service-sectors li`).length, 4, `${service.id}: all four sectors retained`);
+  }
+  ok(!serviceDoc.body.textContent.includes('await client confirmation'), 'Services no longer show an obsolete confirmation notice');
+  eq(documents.get('index.html').querySelectorAll('.home-projects .project-card').length, 3, 'Homepage presents a curated selection');
+  ok(documents.get('index.html').querySelectorAll('[data-hero-slide]')[2].querySelector('img').getAttribute('src').includes(clientThirdSlide), 'Third homepage slide uses the supplied kitchen image');
+  const usedClientImages = new Set([...projects.flatMap(project => project.gallery), clientThirdSlide]);
+  for (const key of Object.keys(images).filter(key => key.startsWith('client/'))) ok(usedClientImages.has(key), `${key}: supplied image is used on the website`);
+  for (const project of projects) {
+    ok(project.gallery.every(key => key.startsWith('client/')), `${project.slug}: client project gallery contains supplied assets`);
+    if (project.status === 'Upcoming') ok(documents.get(`projects/${project.slug}.html`).body.textContent.includes('Upcoming'), `${project.slug}: upcoming status remains visible`);
+  }
+}
 
 {
   const { dom, d, window } = interactive(await readFile(path.join(root, 'index.html'), 'utf8'), 'index.html');
@@ -150,7 +176,7 @@ for (const [file, doc] of documents) {
     button.click();
     const category = button.dataset.filter;
     const visible = [...d.querySelectorAll('.project-card')].filter(card => !card.hidden);
-    eq(visible.length, category === 'All' ? 3 : category === 'Architecture' ? 1 : 2, `Correct ${category} count`);
+    eq(visible.length, projects.filter(p => category === 'All' || p.category === category).length, `Correct ${category} count`);
     ok(visible.every(card => category === 'All' || card.dataset.category === category), `Correct ${category} results`);
     eq(d.querySelectorAll('[aria-pressed="true"]').length, 1, 'One active filter');
     ok(d.querySelector('#filter-count').textContent.startsWith(String(visible.length)), 'Live count updated');
@@ -169,7 +195,7 @@ for (const p of projects) {
   eq(dialog.open, true, `${p.slug}: gallery opens`);
   eq(dialog.querySelector('img').src, links[0].href, `${p.slug}: first gallery image`);
   dialog.querySelector('[data-next]').click();
-  eq(dialog.querySelector('img').src, links[1].href, `${p.slug}: next image`);
+  eq(dialog.querySelector('img').src, links[1 % links.length].href, `${p.slug}: next image`);
   dialog.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowLeft' }));
   eq(dialog.querySelector('img').src, links[0].href, `${p.slug}: keyboard previous`);
   dialog.querySelector('[data-prev]').click();
@@ -278,7 +304,7 @@ if (process.argv.includes('--http')) {
   const missing = await fetch(base + 'missing-page');
   eq(missing.status, 404, 'Unknown URL returns HTTP 404');
   ok((await missing.text()).includes('A different'), 'Custom 404 page served');
-  for (const resource of ['content.mjs', 'tools/build.mjs', 'package.json', 'node_modules/jsdom/package.json']) {
+  for (const resource of ['content.mjs', 'client-portfolio.mjs', 'tools/build.mjs', 'package.json', 'node_modules/jsdom/package.json']) {
     eq((await fetch(base + resource)).status, 403, `${resource}: source is not served`);
   }
   console.log(`PASS: ${resources.length} local page/asset HTTP responses, custom 404, and development-source restrictions.`);

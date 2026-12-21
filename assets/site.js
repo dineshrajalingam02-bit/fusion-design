@@ -138,7 +138,7 @@
       let count = 0;
       cards.forEach(card => { card.hidden = category !== 'All' && category !== card.dataset.category; if (!card.hidden) count++; });
       document.querySelector('.portfolio-grid').classList.toggle('is-filtered', category !== 'All');
-      document.querySelector('#filter-count').textContent = `${count} ${count === 1 ? 'concept' : 'concepts'}`;
+      document.querySelector('#filter-count').textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
     }));
   }
 

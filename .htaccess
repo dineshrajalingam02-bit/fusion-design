@@ -3,7 +3,7 @@ DirectoryIndex index.html
 ErrorDocument 404 /fusion-design/404.html
 
 # Source and development tools are not website resources.
-<FilesMatch "^(content\.mjs|package(-lock)?\.json|README\.md)$">
+<FilesMatch "^(content\.mjs|client-portfolio\.mjs|package(-lock)?\.json|README\.md)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>

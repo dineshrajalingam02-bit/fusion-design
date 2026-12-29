@@ -1,4 +1,4 @@
-/* Original Fusions implementation. Reference direction: dark, geometric, image-led.
+/* Original FDC implementation. Reference direction: dark, geometric, image-led.
    Design variance 7 / motion 3 / density 3. */
 @font-face{font-family:Montserrat;src:url('montserrat-variable.ttf') format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
 :root{--paper:#141414;--surface:#101010;--raised:#1b1b1b;--ink:#f4f2ef;--muted:#b9b9b9;--line:#383838;--accent:#e1b78c;--tint:#202020;--error:#ffb4a7;--sans:Montserrat,Arial,sans-serif;--gutter:clamp(24px,5vw,96px);--section:clamp(76px,9vw,132px);--ease:cubic-bezier(.2,.65,.3,1);--duration:300ms}
@@ -135,7 +135,7 @@
 .mission-copy p{font-size:17px;line-height:1.95;color:var(--muted)}
 .mission-values{background:var(--surface)}
 .office-section{padding-block:40px 90px;scroll-margin-top:120px}
-.office-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.office-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
 .office-grid article{border-top:1px solid var(--line);padding-top:28px;min-width:0}
 .office-grid h3{font-size:30px;margin-bottom:24px}
 address{font-style:normal;font-size:13px;line-height:1.9;color:var(--muted);max-width:34ch}
@@ -153,6 +153,23 @@ address{font-style:normal;font-size:13px;line-height:1.9;color:var(--muted);max-
 @media(max-width:480px){.team-grid{grid-template-columns:1fr}.team-member h3{font-size:28px}.project-caption{display:block}.project-caption>span{display:block;margin-top:10px}.design-caption h2{font-size:23px}}
 @media(min-width:1400px){.header-inquiry{display:block}}
 .portfolio-group+.portfolio-group{margin-top:90px;padding-top:60px;border-top:1px solid var(--line)}
-.portfolio-group[hidden]+.portfolio-group{margin-top:0;padding-top:0;border-top:0}
 #upcoming-projects{scroll-margin-top:120px}
+.services-intro-heading{max-width:1000px;margin-bottom:24px;font-size:clamp(24px,3vw,40px);font-weight:650;line-height:1.35;letter-spacing:-.035em;color:var(--ink)}
+/* Architecture expertise follows the supplied numbered-list reference. */
+#architecture>div{background:#1d2522}
+#architecture .service-description{font-size:clamp(15px,1.25vw,18px);line-height:1.85;margin:0 0 28px;color:var(--muted)}
+#architecture .service-expertise{padding-top:26px;border-top:1px solid #4c5550}
+#architecture .service-expertise h3{font-size:18px;font-weight:600;letter-spacing:0;color:var(--accent);margin:0 0 10px;text-transform:uppercase}
+#architecture .service-expertise ol{list-style:none;counter-reset:expertise;margin:0;padding:0}
+#architecture .service-expertise li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;padding:24px 0;margin:0;border-bottom:1px solid #4c5550;font-size:16px;line-height:1.65;counter-increment:expertise}
+#architecture .service-expertise li:before{content:counter(expertise,decimal-leading-zero);color:var(--accent);font-size:15px;font-weight:500}
+#architecture .service-sectors{margin:30px 0;padding:0}
+#architecture .service-sectors h4{font-size:18px;font-weight:600;letter-spacing:0;margin:0 0 18px}
+#architecture .service-sectors ul{gap:12px}
+#architecture .service-sectors li{background:#303b35;border:0;border-radius:8px;padding:16px 14px;gap:10px;min-height:64px;font-size:14px;line-height:1.5}
+#architecture .service-sectors li:before{height:24px;width:4px;flex-basis:4px;border-radius:2px}
+@media(max-width:760px){#architecture .service-expertise li{padding-block:20px;font-size:15px}#architecture .service-expertise h3,#architecture .service-sectors h4{font-size:17px}}
 @media(max-width:760px){.portfolio-group+.portfolio-group{margin-top:55px;padding-top:40px}}
+.filters,.filter-bar{flex-wrap:wrap}
+.portfolio-group.is-first-visible{margin-top:0;padding-top:0;border-top:0}
+.portfolio-group>.section-heading:last-child{margin-bottom:0}

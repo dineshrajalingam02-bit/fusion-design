@@ -31,7 +31,7 @@ for (const file of files) {
   const doc = new JSDOM(html).window.document;
   documents.set(file, doc);
   eq(doc.querySelectorAll('h1').length, 1, `${file}: one h1`);
-  ok(doc.title.includes('Fusions'), `${file}: branded title`);
+  ok(doc.title.includes('FDC'), `${file}: branded title`);
   ok(doc.querySelector('meta[name="description"]')?.content.length > 30, `${file}: description`);
   ok(doc.querySelector('meta[name="viewport"]'), `${file}: viewport`);
   eq(doc.documentElement.lang, 'en', `${file}: language`);
@@ -80,13 +80,13 @@ eq(new Set([...documents.values()].map(doc => doc.querySelector('meta[name="desc
   for (const member of team) ok(teamDoc.querySelector('.team-grid').textContent.includes(member.name), `Team includes ${member.name}`);
   const contact = documents.get('contact.html');
   eq(contact.querySelectorAll('.office-grid article').length, offices.length, 'Every office is present');
-  ok(contact.querySelector('.office-grid').textContent.includes('Bengaluru Office'), 'Clarified office label is used');
+  ok(!contact.querySelector('.office-grid').textContent.includes('Bengaluru'), 'Removed Bengaluru office is absent');
   ok(contact.querySelector('a[href="mailto:fusionsdesignz@gmail.com"]'), 'Client email link is available');
   ok(contact.querySelector('a[href="https://wa.me/919840335335"]'), 'Client WhatsApp link is available');
   const serviceDoc = documents.get('services.html');
   eq([...serviceDoc.querySelectorAll('.service-detail')].map(el => el.id).join(','), 'architecture,construction,interiors,hvac', 'Client service order is preserved');
   for (const service of services) {
-    eq(serviceDoc.querySelectorAll(`#${service.id} .service-description br`).length, 1, `${service.id}: two-line description retained`);
+    eq(serviceDoc.querySelectorAll(`#${service.id} .service-description br`).length, service.expertise ? 0 : 1, `${service.id}: requested description format retained`);
     eq(serviceDoc.querySelectorAll(`#${service.id} .service-sectors li`).length, 4, `${service.id}: all four sectors retained`);
   }
   ok(!serviceDoc.body.textContent.includes('await client confirmation'), 'Services no longer show an obsolete confirmation notice');
@@ -175,9 +175,17 @@ for (const [file, doc] of documents) {
   for (const button of d.querySelectorAll('[data-filter]')) {
     button.click();
     const category = button.dataset.filter;
+    const isStatus = ['Ongoing', 'Completed', 'Upcoming'].includes(category);
     const visible = [...d.querySelectorAll('.project-card')].filter(card => !card.hidden);
-    eq(visible.length, projects.filter(p => category === 'Upcoming' ? p.status === 'Upcoming' : category === 'All' || p.category === category).length, `Correct ${category} count`);
-    ok(visible.every(card => category === 'Upcoming' ? card.dataset.status === 'Upcoming' : category === 'All' || card.dataset.category === category), `Correct ${category} results`);
+    eq(visible.length, projects.filter(p => isStatus ? p.status === category : category === 'All' || p.category === category).length, `Correct ${category} count`);
+    ok(visible.every(card => isStatus ? card.dataset.status === category : category === 'All' || card.dataset.category === category), `Correct ${category} results`);
+    if (isStatus) {
+      eq(d.querySelector(`[data-project-status="${category}"]`).hidden, false, `${category} category is available even without projects`);
+      if (!visible.length) {
+        ok(d.querySelector(`[data-project-status="${category}"] h2`), `${category} heading is present`);
+        eq(d.querySelector(`[data-project-status="${category}"] .project-empty-state`), null, `${category} has no placeholder text`);
+      }
+    }
     if (category === 'Upcoming') {
       eq(d.querySelector('[aria-labelledby="collection-title"]').hidden, true, 'Upcoming filter hides the regular collection');
       eq(d.querySelector('#upcoming-projects').hidden, false, 'Upcoming section stays visible');
@@ -187,6 +195,7 @@ for (const [file, doc] of documents) {
   }
   d.querySelector('[data-filter="All"]').click();
   eq(d.querySelectorAll('.project-card[hidden]').length, 0, 'All filter restores projects');
+  eq(d.querySelectorAll('[data-project-status][hidden]').length, 0, 'All filter shows every requested status heading');
   dom.window.close();
 }
 
@@ -233,7 +242,7 @@ for (const p of projects) {
   let downloaded = false;
   window.URL.createObjectURL = blob => { eq(blob.type, 'text/plain;charset=utf-8', 'Download is a text brief'); return 'blob:test'; };
   window.URL.revokeObjectURL = () => {};
-  window.HTMLAnchorElement.prototype.click = function () { downloaded = this.download === 'fusions-project-inquiry.txt'; };
+  window.HTMLAnchorElement.prototype.click = function () { downloaded = this.download === 'fdc-project-inquiry.txt'; };
   d.querySelector('#download-inquiry').click();
   ok(downloaded, 'Brief download action creates named file');
   d.querySelector('#edit-inquiry').click();

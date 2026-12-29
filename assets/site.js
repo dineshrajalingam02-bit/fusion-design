@@ -134,18 +134,24 @@
     const filters = [...filterBar.querySelectorAll('[data-filter]')];
     filters.forEach(button => button.addEventListener('click', () => {
       const category = button.dataset.filter;
+      const isStatusFilter = [...document.querySelectorAll('[data-project-status]')].some(group => group.dataset.projectStatus === category);
       filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       let count = 0;
       cards.forEach(card => {
-        card.hidden = category === 'Upcoming' ? card.dataset.status !== 'Upcoming' : category !== 'All' && category !== card.dataset.category;
+        card.hidden = isStatusFilter ? card.dataset.status !== category : category !== 'All' && category !== card.dataset.category;
         if (!card.hidden) count++;
       });
+      let hasVisibleGroup = false;
       document.querySelectorAll('[data-project-group]').forEach(group => {
-        group.hidden = ![...group.querySelectorAll('.project-card')].some(card => !card.hidden);
+        const showStatusHeading = category === 'All' && group.hasAttribute('data-project-status');
+        group.hidden = ![...group.querySelectorAll('.project-card')].some(card => !card.hidden) && group.dataset.projectStatus !== category && !showStatusHeading;
+        group.classList.toggle('is-first-visible', !group.hidden && !hasVisibleGroup);
+        if (!group.hidden) hasVisibleGroup = true;
       });
       document.querySelector('.portfolio-grid').classList.toggle('is-filtered', category !== 'All');
       document.querySelector('#filter-count').textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
     }));
+    filters[0]?.click();
   }
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -250,10 +256,10 @@
     });
     document.querySelector('#edit-inquiry').addEventListener('click', () => { review.hidden = true; form.hidden = false; form.elements.name.focus(); });
     document.querySelector('#download-inquiry').addEventListener('click', () => {
-      const text = `FUSIONS DESIGNZ AND CONSTRUCTIONS\nProject inquiry draft\nPreview only. This inquiry has not been sent.\n\n${draft.map(([label, value]) => `${label}:\n${value}`).join('\n\n')}`;
+      const text = `FDC DESIGNZ AND CONSTRUCTIONS\nProject inquiry draft\nPreview only. This inquiry has not been sent.\n\n${draft.map(([label, value]) => `${label}:\n${value}`).join('\n\n')}`;
       const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
       const download = document.createElement('a');
-      download.href = url; download.download = 'fusions-project-inquiry.txt';
+      download.href = url; download.download = 'fdc-project-inquiry.txt';
       document.body.append(download); download.click(); download.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });

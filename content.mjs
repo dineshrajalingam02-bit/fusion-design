@@ -2,7 +2,7 @@
 import { clientProjects, clientImages, clientThirdSlide } from './client-portfolio.mjs';
 export { clientThirdSlide };
 export const site = {
-  name: 'Fusions Designz and Constructions',
+  name: 'FDC Designz and Constructions',
   // Transparent web version prepared from the supplied gold logo.
   logo: 'assets/fusions-logo.png',
   phone: '+91 98403 35335',
@@ -13,9 +13,9 @@ export const site = {
   servicesConfirmed: true,
 };
 
-// Original Fusions copy. Reference themes: personal spaces and connected delivery.
+// Original FDC copy. Reference themes: personal spaces and connected delivery.
 export const studio = [
-  { title: 'Who we are', heading: 'Architecture and engineering. Equal partners.', first: 'Fusions brings architects, interior designers, structural engineers, and planning engineers together under one roof. Design and engineering work as equal partners, connecting every space to its wider environment.', second: 'Our specialist technocrats bring more than two decades of individual experience in their respective fields, delivering integrated turnkey solutions with care, clarity, and technical expertise.', image: 'detail' },
+  { title: 'Who we are', heading: 'Architecture and engineering. Equal partners.', first: 'FDC brings architects, interior designers, structural engineers, and planning engineers together under one roof. Design and engineering work as equal partners, connecting every space to its wider environment.', second: 'Our specialist technocrats bring more than two decades of individual experience in their respective fields, delivering integrated turnkey solutions with care, clarity, and technical expertise.', image: 'detail' },
   { title: 'Our mission', heading: 'A greener future. A better everyday life.', first: 'Enable a greener, more sustainable future through thoughtful spaces and practical solutions to environmental challenges.', second: 'Create healthier communities, both in the air and on the ground, with vision, integrity, and technical expertise guiding every decision.', image: 'living' },
   { title: 'Our vision', heading: 'Grow through knowledge. Lead with purpose.', first: 'Build industrial capabilities, support commercial growth, and develop a global enterprise by empowering our people with knowledge and leadership.', second: 'Connect the growth of our company with the development of our people and the lasting value we create for our customers.', image: 'retreat' },
 ];
@@ -35,8 +35,6 @@ export const team = [
 export const offices = [
   { title: 'Corporate Office', city: 'Chennai', address: site.address },
   { title: 'Branch Office', city: 'Hosur', address: '#35, A12, 2nd Floor, Kiran’s Arcade, Shanthi Nagar, Hosur - 635109' },
-  // Office label clarified by the user against the supplied address.
-  { title: 'Bengaluru Office', city: 'Bengaluru', address: '#42/5, 1st Floor, 2nd Cross, New Timber Yard Layout, Bangalore - 560026' },
 ];
 
 export const companyPrinciples = [
@@ -55,7 +53,7 @@ export const processSteps = [
 export const serviceCategories = ['Residential', 'Commercial', 'Hospitality & F&B', 'Healthcare'];
 
 export const services = [
-  { id: 'architecture', title: 'Architecture', line: 'Thoughtful from the very first line.', description: 'Spaces shaped around you.\nDesigned for everyday life.', items: ['Concept & spatial planning', 'Form, light & material studies', 'Design development'], image: 'residence', alt: 'Contemporary home opening onto a tree-lined garden' },
+  { id: 'architecture', title: 'Architecture', line: 'Thoughtful from the very first line.', description: 'From conceptual planning to detailed architectural development, we create environments that respond to people, place and purpose.', expertise: true, items: ['Architectural Concept & Spatial Planning', 'Building Design & Development', 'Form, Façade & Material Selection', 'Design Detailing & Coordination'], image: 'residence', alt: 'Contemporary home opening onto a tree-lined garden' },
   { id: 'interiors', title: 'Interiors', line: 'Personal in character. Practical by design.', description: 'Rooms with warmth and purpose.\nDetails that feel like you.', items: ['Space planning & room flow', 'Materials, finishes & textures', 'Furniture & lighting direction'], image: 'retreat', alt: 'Warm living room with layered natural textures' },
   { id: 'hvac', title: 'HVAC', confirmed: true, line: 'Comfort, considered in every space.', description: 'Fresh air. Balanced temperatures.\nComfort in every space.', items: ['Heating', 'Ventilation', 'Air conditioning'], image: 'detail', alt: 'Open-plan living room with pale seating and a kitchen beyond' },
   { id: 'construction', title: 'Construction', line: 'A considered path from drawing to detail.', description: 'Your vision, carefully built.\nFrom planning to final details.', items: ['Project planning', 'Design coordination', 'Execution & finish review'], image: 'kitchen', alt: 'Timber-clad residence with a broad paved courtyard and tall windows' },
@@ -75,6 +73,8 @@ services.sort((a, b) => ['architecture', 'construction', 'interiors', 'hvac'].in
 
 export const images = {
   ...clientImages,
+  'banner/hero-main': { width: 1672, height: 941, alt: 'Architectural visualisation of an angular glass villa at twilight, with warm lighting and an infinity pool', source: 'Client-supplied homepage banner: Futuristic Villa at Twilight.png' },
+  'banner/hero-slide-2': { width: 1672, height: 941, alt: 'Architectural visualisation of a curved white villa around a lagoon pool and circular sunken seating', source: 'Client-supplied homepage banner: Futuristic Organic Villa with Lagoon Pool.png' },
   living: { width: 1920, height: 1280, alt: 'Dining space with a stone wall, open stair, and sunlit timber floor', source: 'photo-1600607687920-4e2a09cf159d' },
   retreat: { width: 1400, height: 1050, alt: 'Sunlit living room with white armchairs, a leather sofa, and indoor plants', source: 'photo-1600210492486-724fe5c67fb0' },
   residence: { width: 1400, height: 933, alt: 'Timber and glass residence opening onto a garden', source: 'photo-1600585154340-be6161a56a0c' },

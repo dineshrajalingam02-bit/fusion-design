@@ -19,7 +19,7 @@ for (const blocked of ['reference', 'reference-2', 'review', 'tools', 'node_modu
 const projectPages = (await readdir(path.join(output, 'projects'))).filter(name => name.endsWith('.html'));
 for (const file of [...pages, ...projectPages.map(name => `projects/${name}`)]) {
   const html = await readFile(path.join(output, file), 'utf8');
-  assert.ok(html.includes('Fusions'), `${file} must contain the website`);
+  assert.ok(html.includes('FDC'), `${file} must contain the website`);
   for (const match of html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)) {
     if (/^(https?:|mailto:|tel:|data:)/.test(match[1])) continue;
     const url = new URL(match[1], `http://local/${file}`);

@@ -1,4 +1,4 @@
-# Fusions Designz and Constructions
+# FDC Designz and Constructions
 
 Original, lightweight, multi-page static website. Runs on ordinary static hosting or XAMPP without a JavaScript framework or production dependencies.
 
@@ -12,8 +12,8 @@ Local preview: **http://localhost/fusion-design/**
 - `mission.html`: Sustainability mission and guiding principles
 - `services.html`: Architecture, construction, interiors, and HVAC, with four sectors under each
 - `projects.html`: Filterable client-supplied project collection
-- `projects/*.html`: 20 project galleries and three clearly labelled archived stock concepts
-- `contact.html`: Client contact links, three office addresses, and local inquiry review/download
+- `projects/*.html`: 7 project galleries and three clearly labelled archived stock concepts
+- `contact.html`: Client contact links, two office addresses, and local inquiry review/download
 - `preview-notes.html`: Preview disclosures and image credits
 - `404.html`: Custom error page
 
@@ -21,7 +21,7 @@ Local preview: **http://localhost/fusion-design/**
 
 Edit `content.mjs` for company details, team, offices, services, and studio copy. `client-portfolio.mjs` contains the supplied project collection, image dimensions, and source links; its assets are in `assets/client/`. Edit shared templates in `tools/build.mjs`. Run `npm run build` to regenerate the HTML. Node.js is required only for regeneration. No dependency installation is needed to build or serve the website.
 
-The client-supplied `FUSION WEBSITE RDMP.docx` provides the current company copy, three homepage slide messages, service order, nine team members, mission, and contact details. Wording has been refined for the website. The user clarified the conflicting office label as **Bengaluru Office**. The supplied `FOR WEBSITE-20261221T123442Z-1-001.zip` contains 102 images (99 unique files after hash deduplication), now used across 20 project collections and the third homepage slide. The full interior and upcoming-project galleries are included, along with the additional architecture studies. Archive paths and original hashes are recorded in `client-portfolio.mjs`. Photographs and visualisations are presented without invented completion dates. The first two homepage photographs, six-second autoplay, 1.6-second fade, studio folds, and About tabs remain in use. The supplied `3rd Slide.jpg` replaces the third homepage photograph. Original service descriptions retain two lines, four sectors under every service, and Construction content left/image right on desktop.
+The client-supplied `FUSION WEBSITE RDMP.docx` provides the current company copy, three homepage slide messages, service order, nine team members, mission, and contact details. Wording has been refined for the website. The Bengaluru office was removed at the user’s request; only Chennai and Hosur office addresses are published. The supplied `FOR WEBSITE-20261221T123442Z-1-001.zip` contains 102 images (99 unique files after hash deduplication), with 20 unique archive images published across 7 project collections and the third homepage slide after the requested project removals. The retained commercial, architecture, and upcoming-project galleries are included. Removed project records and image metadata are archived locally under review/. Archive paths and original hashes are recorded in `client-portfolio.mjs`. Photographs and visualisations are presented without invented completion dates. The first two homepage slides now use `assets/banner/Futuristic Villa at Twilight.png` and `assets/banner/Futuristic Organic Villa with Lagoon Pool.png`, respectively, through optimized JPEG variants. The six-second autoplay, 1.6-second fade, studio folds, and About tabs remain in use. The supplied `3rd Slide.jpg` replaces the third homepage photograph. Original service descriptions retain two lines, four sectors under every service, and Construction content left/image right on desktop.
 
 Shared design tokens are at the top of `assets/site.css`. The updated design follows the supplied dark reference: charcoal backgrounds, gold accents, geometric uppercase headlines, a vertical hero title, offset photographs, and overlapping panels. About, Services, Projects, and Contact share this same dark hero composition, replacing their earlier pale banners. Project details use offset photographs and overlapping title panels; services and the inquiry form use matching dark panels and gold rules. Mobile layouts stack the title panel and photograph. Montserrat is self-hosted under the SIL Open Font License, included with the assets. The gold accent follows the supplied logo.
 
@@ -47,7 +47,7 @@ Client-supplied phone, email, WhatsApp, and office details are populated in `con
 
 ## Photography and reference
 
-The initial brief linked the light reference. The later user-supplied `reference/` capture contains the dark homepage, its stylesheet and dependencies, and an About page with unresolved original asset paths. The redesign follows this supplied dark art direction. Its vertical title, offset hero image, overlapping caption, folding studio panels, uppercase headings, tabbed About introduction, and large footer inform the updated layout. The implementation uses original HTML/CSS/JS and the previously downloaded licensed illustrative photography; it does not execute or ship the captured template scripts as Fusions assets.
+The initial brief linked the light reference. The later user-supplied `reference/` capture contains the dark homepage, its stylesheet and dependencies, and an About page with unresolved original asset paths. The redesign follows this supplied dark art direction. Its vertical title, offset hero image, overlapping caption, folding studio panels, uppercase headings, tabbed About introduction, and large footer inform the updated layout. The implementation uses original HTML/CSS/JS and the previously downloaded licensed illustrative photography; it does not execute or ship the captured template scripts as FDC assets.
 
 Run `node tools/audit-reference.mjs` to inventory all 85 captured assets, the two HTML pages, source mappings, checksums, section structures, and missing local references. Results are saved in `review/reference-audit.json`. A snapshot of the previous light version is retained in `review/before-redesign/`. The website is not claimed to be a pixel-identical copy: photography and unverified business content differ, and rendered visual comparison remains blocked by the browser tool.
 
@@ -89,7 +89,7 @@ For local deployment preparation, run `npm run build:vercel`. Do not manually up
 
 The deployed site remains a review preview: the form does not deliver inquiries, and search-engine indexing is disabled through HTML metadata and Vercel response headers. Enable indexing in both places when preparing the final public launch. No Vercel deployment or account changes were performed by the agent.
 
-Vercel's Hobby plan is for personal, non-commercial use. Use a plan that permits commercial use for the Fusions business website. See https://vercel.com/docs/plans/hobby and https://vercel.com/docs/git.
+Vercel's Hobby plan is for personal, non-commercial use. Use a plan that permits commercial use for the FDC business website. See https://vercel.com/docs/plans/hobby and https://vercel.com/docs/git.
 
 ### Other static hosts
 

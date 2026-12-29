@@ -143,8 +143,8 @@
       });
       let hasVisibleGroup = false;
       document.querySelectorAll('[data-project-group]').forEach(group => {
-        const showStatusHeading = category === 'All' && group.hasAttribute('data-project-status');
-        group.hidden = ![...group.querySelectorAll('.project-card')].some(card => !card.hidden) && group.dataset.projectStatus !== category && !showStatusHeading;
+        const showCategoryHeading = category === 'All' && (group.hasAttribute('data-project-status') || group.hasAttribute('data-project-category'));
+        group.hidden = ![...group.querySelectorAll('.project-card')].some(card => !card.hidden) && group.dataset.projectStatus !== category && group.dataset.projectCategory !== category && !showCategoryHeading;
         group.classList.toggle('is-first-visible', !group.hidden && !hasVisibleGroup);
         if (!group.hidden) hasVisibleGroup = true;
       });

@@ -179,6 +179,7 @@ for (const [file, doc] of documents) {
     const visible = [...d.querySelectorAll('.project-card')].filter(card => !card.hidden);
     eq(visible.length, projects.filter(p => isStatus ? p.status === category : category === 'All' || p.category === category).length, `Correct ${category} count`);
     ok(visible.every(card => isStatus ? card.dataset.status === category : category === 'All' || card.dataset.category === category), `Correct ${category} results`);
+    if (category === 'Constructions') eq(d.querySelector('#constructions-projects').hidden, false, 'Constructions heading is visible when selected');
     if (isStatus) {
       eq(d.querySelector(`[data-project-status="${category}"]`).hidden, false, `${category} category is available even without projects`);
       if (!visible.length) {
@@ -196,6 +197,7 @@ for (const [file, doc] of documents) {
   d.querySelector('[data-filter="All"]').click();
   eq(d.querySelectorAll('.project-card[hidden]').length, 0, 'All filter restores projects');
   eq(d.querySelectorAll('[data-project-status][hidden]').length, 0, 'All filter shows every requested status heading');
+  eq(d.querySelector('#constructions-projects').hidden, false, 'All filter shows Constructions heading');
   dom.window.close();
 }
 

@@ -173,3 +173,5 @@ address{font-style:normal;font-size:13px;line-height:1.9;color:var(--muted);max-
 .filters,.filter-bar{flex-wrap:wrap}
 .portfolio-group.is-first-visible{margin-top:0;padding-top:0;border-top:0}
 .portfolio-group>.section-heading:last-child{margin-bottom:0}
+.gallery-group+.gallery-group{margin-top:55px}
+.gallery-group>h3{font-size:clamp(20px,2.3vw,30px);font-weight:550;letter-spacing:-.025em;color:var(--accent);text-transform:uppercase;margin-bottom:26px}
